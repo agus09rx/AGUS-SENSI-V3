@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>AGUS SENSI V3</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#0b0b0b;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px;
+  text-align:center;
+  background:#151515;
+  border-bottom:2px solid #ed202b;
+}
+header h1{margin:0;color:#ff303b}
+header p{color:#aaa;font-size:12px}
+main{max-width:520px;margin:auto;padding:20px}
+.card{
+  background:#181818;
+  padding:20px;
+  margin-bottom:16px;
+  border-radius:14px;
+  border:1px solid #333;
+}
+h2{font-size:18px}
+label{display:block;margin-top:15px;color:#ccc;font-size:13px}
+input,select{
+  width:100%;
+  padding:13px;
+  margin-top:8px;
+  border-radius:9px;
+  background:#0c0c0c;
+  color:white;
+  border:1px solid #444;
+}
+button{
+  width:100%;
+  padding:16px;
+  background:#ed202b;
+  color:white;
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.resultado{display:none}
+.valor{
+  display:flex;
+  justify-content:space-between;
+  padding:13px;
+  background:#101010;
+  margin:8px 0;
+  border-radius:8px;
+}
+.valor strong{color:#ff3944;font-size:19px}
+small{color:#999}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AGUS SENSI V3</h1>
+<p>TU CELULAR, TU CONFIGURACIÓN</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>📱 Tu dispositivo</h2>
+
+<label>Marca del celular</label>
+<select id="marca">
+<option value="">Seleccionar marca</option>
+<option>Samsung</option>
+<option>Xiaomi</option>
+<option>Redmi</option>
+<option>POCO</option>
+<option>Motorola</option>
+<option>Apple</option>
+<option>Huawei</option>
+<option>OPPO</option>
+<option>Realme</option>
+<option>Vivo</option>
+<option>Infinix</option>
+<option>Tecno</option>
+<option>Otra marca</option>
+</select>
+
+<label>Modelo del celular</label>
+<input id="modelo" placeholder="Ejemplo: Redmi 10C">
+
+<label>Rendimiento</label>
+<select id="rendimiento">
+<option value="0">Básico</option>
+<option value="5" selected>Medio</option>
+<option value="10">Alto</option>
+</select>
+</div>
+
+<div class="card">
+<h2>🎯 Estilo de juego</h2>
+<select id="estilo">
+<option value="-7">Estable</option>
+<option value="0" selected>Equilibrado</option>
+<option value="7">Rápido</option>
+</select>
+</div>
+
+<div class="card">
+<h2>🔴 Botón de disparo</h2>
+<label>Tamaño: <span id="numero">48%</span></label>
+<input type="range" id="boton" min="30" max="100" value="48">
+</div>
+
+<button onclick="generar()">GENERAR MI SENSI</button>
+
+<div class="card resultado" id="resultado">
+<h2>🔥 TU AGUS SENSI</h2>
+
+<div class="valor">General <strong id="general"></strong></div>
+<div class="valor">Punto rojo <strong id="rojo"></strong></div>
+<div class="valor">Mira 2X <strong id="dos"></strong></div>
+<div class="valor">Mira 4X <strong id="cuatro"></strong></div>
+<div class="valor">Francotirador <strong id="franco"></strong></div>
+<div class="valor">Cámara <strong id="camara"></strong></div>
+<div class="valor">Botón de disparo <strong id="disparo"></strong></div>
+
+<button onclick="copiar()">COPIAR CONFIGURACIÓN</button>
+<p id="mensaje"></p>
+</div>
+
+<p><small>Los valores son recomendaciones iniciales. Probá y ajustá la configuración dentro del juego. Esta aplicación no modifica Free Fire automáticamente.</small></p>
+
+</main>
+
+<script>
+const boton=document.getElementById("boton");
+
+boton.addEventListener("input",()=>{
+document.getElementById("numero").textContent=boton.value+"%";
+});
+
+function generar(){
+
+const marca=document.getElementById("marca").value;
+const modelo=document.getElementById("modelo").value.trim();
+
+if(!marca || !modelo){
+alert("Seleccioná la marca y escribí el modelo.");
+return;
+}
+
+const rendimiento=Number(document.getElementById("rendimiento").value);
+const estilo=Number(document.getElementById("estilo").value);
+
+let base=96+rendimiento+estilo;
+
+const valores={
+general:Math.min(200,base),
+rojo:Math.min(200,base-5),
+dos:Math.min(200,base-13),
+cuatro:Math.min(200,base-23),
+franco:Math.min(200,base-39),
+camara:Math.min(200,base+3)
+};
+
+document.getElementById("general").textContent=valores.general;
+document.getElementById("rojo").textContent=valores.rojo;
+document.getElementById("dos").textContent=valores.dos;
+document.getElementById("cuatro").textContent=valores.cuatro;
+document.getElementById("franco").textContent=valores.franco;
+document.getElementById("camara").textContent=valores.camara;
+document.getElementById("disparo").textContent=boton.value+"%";
+
+document.getElementById("resultado").style.display="block";
+}
+
+function copiar(){
+
+const texto=
+"AGUS SENSI V3\n"+
+"Celular: "+document.getElementById("marca").value+" "+
+document.getElementById("modelo").value+"\n"+
+"General: "+document.getElementById("general").textContent+"\n"+
+"Punto rojo: "+document.getElementById("rojo").textContent+"\n"+
+"Mira 2X: "+document.getElementById("dos").textContent+"\n"+
+"Mira 4X: "+document.getElementById("cuatro").textContent+"\n"+
+"Francotirador: "+document.getElementById("franco").textContent+"\n"+
+"Cámara: "+document.getElementById("camara").textContent+"\n"+
+"Botón: "+boton.value+"%";
+
+navigator.clipboard.writeText(texto)
+.then(()=>document.getElementById("mensaje").textContent="¡Configuración copiada!")
+.catch(()=>document.getElementById("mensaje").textContent="No se pudo copiar.");
+}
+</script>
+
+</body>
+</html>
