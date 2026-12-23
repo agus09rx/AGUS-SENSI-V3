@@ -1,4 +1,4 @@
-const CACHE_NAME = "agus-sensi-v3-v1";
+const CACHE_NAME = "agus-sensi-v3-v2";
 
 const FILES = [
   "./",
