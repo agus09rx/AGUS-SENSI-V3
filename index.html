@@ -182,7 +182,14 @@ document.getElementById("dos").textContent=valores.dos;
 document.getElementById("cuatro").textContent=valores.cuatro;
 document.getElementById("franco").textContent=valores.franco;
 document.getElementById("camara").textContent=valores.camara;
-document.getElementById("disparo").textContent=boton.value+"%";
+const botonRecomendado = Math.max(
+  30,
+  Math.min(100, 48 + (rendimiento === 0 ? 4 : rendimiento === 10 ? -3 : 0) + (estilo === 7 ? 3 : estilo === -7 ? -2 : 0))
+);
+
+boton.value = botonRecomendado;
+document.getElementById("numero").textContent = botonRecomendado + "%";
+document.getElementById("disparo").textContent = botonRecomendado + "%";
 
 document.getElementById("resultado").style.display="block";
 }
